@@ -15,6 +15,7 @@
       --text: #111110;
       --muted: #6b6b66;
       --dim: #a8a8a2;
+      --accent: #1a1a1a;
       --mono: 'JetBrains Mono', monospace;
       --serif: 'EB Garamond', Georgia, serif;
     }
@@ -72,6 +73,23 @@
     .code { background: var(--bg); border: 1px solid var(--border); padding: 1.2rem 1.5rem; font-family: var(--mono); font-size: 0.74rem; color: #3a3a38; line-height: 2; margin-bottom: 1.5rem; overflow-x: auto; }
     .ck { color: var(--dim); }
 
+    /* PARTNERS SECTION */
+    .partners-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .partner-card { border: 1px solid var(--border); padding: 2rem 2.5rem; background: var(--bg); display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem 2rem; align-items: center; transition: border-color 0.2s; }
+    .partner-card:hover { border-color: var(--border-dark); }
+    .partner-logo-wrap { width: 48px; height: 48px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: var(--surface); flex-shrink: 0; }
+    .partner-logo-letter { font-family: var(--mono); font-size: 1.1rem; font-weight: 500; color: var(--text); }
+    .partner-info {}
+    .partner-name { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.7rem; }
+    .partner-badge { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--border-dark); padding: 0.15rem 0.55rem; color: var(--dim); }
+    .partner-badge.founding { border-color: var(--text); color: var(--text); background: #f0f0ec; }
+    .partner-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+    .partner-link { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 0.4rem 0.9rem; white-space: nowrap; transition: all 0.15s; align-self: center; }
+    .partner-link:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .join-partner { border: 1px dashed var(--border-dark); padding: 1.8rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--surface); }
+    .join-partner-text h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .join-partner-text p { font-size: 0.88rem; color: var(--muted); }
+
     /* ABOUT */
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; margin-top: 2rem; }
     .about-item h4 { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.5rem; }
@@ -93,6 +111,9 @@
       .about-grid { grid-template-columns: 1fr; }
       .contrib { padding: 1.5rem; }
       .f-right { text-align: left; }
+      .partner-card { grid-template-columns: auto 1fr; }
+      .partner-link { grid-column: 1 / -1; width: fit-content; }
+      .join-partner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -176,6 +197,50 @@
           <p class="step-desc">Add a dataset by submitting a structured YAML entry to our GitHub repository.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS SECTION — NEW -->
+<section class="section" id="partners">
+  <div class="container">
+    <div class="sec-label">Project Partners</div>
+    <h2>Who's building with us</h2>
+    <p class="sec-p">
+      Karma-Ego is open infrastructure. These organizations contribute datasets, 
+      research capacity, and real-world deployment context to the registry.
+    </p>
+    <div class="partners-grid">
+
+      <!-- Bellu AI -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <span class="partner-logo-letter">B</span>
+        </div>
+        <div class="partner-info">
+          <div class="partner-name">
+            Bellu AI Technologies
+            <span class="partner-badge founding">Founding Partner</span>
+          </div>
+          <p class="partner-desc">
+            AI-powered staffing platform for blue-collar workers, Bengaluru. 
+            Contributing egocentric task and workflow datasets from real-world 
+            labor environments across India — a unique source of on-the-ground 
+            physical AI training data.
+          </p>
+        </div>
+        <a href="https://bellu.ai" class="partner-link" target="_blank">bellu.ai ↗</a>
+      </div>
+
+      <!-- Placeholder — inviting next partner -->
+      <div class="join-partner">
+        <div class="join-partner-text">
+          <h4>Your organisation here</h4>
+          <p>Research labs, robotics companies, and dataset maintainers welcome. Listing is always free.</p>
+        </div>
+        <a href="#contribute" class="btn-main">Become a partner →</a>
+      </div>
+
     </div>
   </div>
 </section>
